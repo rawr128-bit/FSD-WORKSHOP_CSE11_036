@@ -14,7 +14,7 @@ const port = 3000;
 app.use(cors());
 app.use(express.json());
 
-// HOME ROUTE
+
 app.get("/", (req, res) => {
     res.status(200).json({
         message: "Employee Management Server Running"
@@ -22,7 +22,7 @@ app.get("/", (req, res) => {
 });
 
 
-// 1. CREATE EMPLOYEE (POST)
+
 app.post("/employee", async (req, res) => {
     try {
 
@@ -61,7 +61,7 @@ app.post("/employee", async (req, res) => {
 });
 
 
-// 2. READ ALL EMPLOYEES (GET)
+
 app.get("/employee", async (req, res) => {
     try {
 
@@ -82,7 +82,7 @@ app.get("/employee", async (req, res) => {
 });
 
 
-// READ SINGLE EMPLOYEE BY EMP ID (GET)
+
 app.get("/employee/:empId", async (req, res) => {
     try {
 
@@ -111,7 +111,7 @@ app.get("/employee/:empId", async (req, res) => {
 });
 
 
-// 3. UPDATE EMPLOYEE (PUT)
+
 app.put("/employee/:empId", async (req, res) => {
     try {
 
@@ -147,7 +147,6 @@ app.put("/employee/:empId", async (req, res) => {
 });
 
 
-// 4. DELETE EMPLOYEE (DELETE)
 app.delete("/employee/:empId", async (req, res) => {
     try {
 
@@ -178,7 +177,7 @@ app.delete("/employee/:empId", async (req, res) => {
 });
 
 
-// DATABASE CONNECTION AND SERVER START
+
 connecting()
     .then(() => {
         app.listen(port, () => {
